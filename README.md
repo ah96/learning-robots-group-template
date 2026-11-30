@@ -25,7 +25,8 @@ rosi_rescue/
 ├── launch/brain.launch.py     ros2 launch rosi_rescue brain.launch.py model:=models/L1/best_model.zip
 ├── models/                    the models you submit: L1/, L2/, L3/ (see models/README.md)
 ├── test/                      unit tests (encoder, reward, conversions); add your own
-└── .gitignore                 keeps runs/, build/ etc. out of Git
+├── .gitignore                 keeps runs/, build/ etc. out of Git
+└── LICENSE                    Apache License 2.0, as named in package.xml
 ```
 
 | File | You change it for | Graded in |
