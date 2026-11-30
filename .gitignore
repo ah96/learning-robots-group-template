@@ -1,0 +1,12 @@
+# colcon output (if your repository is the whole workspace)
+build/
+install/
+log/
+# training runs are large: keep only the models you submit (models/) and the referee results (results/)
+runs/
+gifs/
+# Python and test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+readiness_check.log

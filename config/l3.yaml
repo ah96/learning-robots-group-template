@@ -1,0 +1,37 @@
+# Starter configuration for L3 (Search): find 3 survivors, then return home.
+# A survivor only counts as found when the head camera sees it (within 1.5 m, +-30 deg),
+# so sooner or later your encoder should use the camera (`camera: true`, see encoder.py TODOs).
+name: l3
+level: L3
+conditions: dojo
+map_set: public
+camera: false               # set true once your encoder reads raw["camera_rgb"] / raw["camera_depth"]
+train_seeds: [0, 90000]
+eval_seeds: [90000, 90100]
+total_steps: 3000000
+n_envs: 4
+eval_every: 100000
+eval_episodes: 30
+out_dir: runs
+
+encoder:
+  n_sectors: 22
+  goal_scale: 10.0
+  beacons: true             # add beacon strengths and found flags
+
+reward:
+  success: 10.0
+  collision: -10.0
+  step: -0.002
+  event: 5.0                # per survivor found
+
+ppo:
+  learning_rate: 0.0003
+  n_steps: 1024
+  batch_size: 256
+  n_epochs: 10
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.003
+  net_arch: [128, 128]

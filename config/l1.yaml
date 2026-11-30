@@ -1,0 +1,35 @@
+# Starter configuration for L1 (Reach): PPO in the perfect Dojo.
+# Copy this file for every experiment, give it a new `name`, and change ONE thing at a time.
+name: l1
+level: L1
+conditions: dojo            # dojo (perfect) | field | randomized (domain randomisation: try it!)
+map_set: public
+camera: false               # true: the Dojo also renders the head camera (slower; L3 needs it)
+train_seeds: [0, 90000]     # episodes used for training (half-open range)
+eval_seeds: [90000, 90100]  # held-out episodes for the learning curve: never train on these
+total_steps: 1000000
+n_envs: 4                   # parallel Dojos; about 2x your physical CPU cores is a good start
+eval_every: 50000
+eval_episodes: 50
+out_dir: runs
+
+encoder:                    # arguments of learning/encoder.py: ObservationEncoder
+  n_sectors: 22
+  goal_scale: 10.0
+
+reward:                     # arguments of learning/reward.py: RewardFunction
+  progress: 1.0
+  success: 10.0
+  collision: -10.0
+  step: -0.01
+
+ppo:                        # Stable-Baselines3 PPO arguments (the only algorithm in this project)
+  learning_rate: 0.0003
+  n_steps: 512              # per env; one update uses n_envs * n_steps transitions
+  batch_size: 256
+  n_epochs: 10
+  gamma: 0.99               # discount: how much ROSI cares about the future (0.99 ~ the next 10 s)
+  gae_lambda: 0.95
+  clip_range: 0.2           # PPO's safety rule: how much the policy may change per update
+  ent_coef: 0.0             # > 0 rewards exploration
+  net_arch: [128, 128]      # two hidden layers of 128 neurons

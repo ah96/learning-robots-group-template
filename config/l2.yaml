@@ -1,0 +1,37 @@
+# Starter configuration for L2 (Aftershock): moving obstacles, 3 waypoints in order.
+# A warm start from your L1 model often helps (curriculum): set init_from to it.
+name: l2
+level: L2
+conditions: dojo
+map_set: public
+camera: false
+train_seeds: [0, 90000]
+eval_seeds: [90000, 90100]
+total_steps: 2000000
+# init_from: runs/l1_s1/best_model.zip   # needs the same encoder settings as that model
+n_envs: 4
+eval_every: 100000
+eval_episodes: 50
+out_dir: runs
+
+encoder:
+  n_sectors: 22
+  goal_scale: 10.0
+
+reward:
+  progress: 1.0
+  success: 10.0
+  collision: -10.0
+  step: -0.005
+  event: 3.0                # per waypoint reached
+
+ppo:
+  learning_rate: 0.0003
+  n_steps: 512
+  batch_size: 256
+  n_epochs: 10
+  gamma: 0.995
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  net_arch: [128, 128]
